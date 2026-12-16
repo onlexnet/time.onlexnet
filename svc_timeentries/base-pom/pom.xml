@@ -279,7 +279,7 @@
     <repository>
       <id>github</id>
       <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/onlexnet/sin-net-reports</url>
+      <url>https://maven.pkg.github.com/onlexnet/time.onlexnet</url>
       <releases>
         <enabled>true</enabled>
       </releases>
