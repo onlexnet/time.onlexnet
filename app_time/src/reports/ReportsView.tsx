@@ -4,7 +4,7 @@ import { addressProvider } from "../addressProvider";
 import { LocalDate } from "../store/viewcontext/TimePeriod";
 import { PeriodSelector } from "./PeriodSelector";
 
-type DownloadingAction = "monthly" | "experimental" | "summary" | "customer-list" | null;
+type DownloadingAction = "monthly" | "summary" | "customer-list";
 
 interface ReportsViewProps {
   projectId: string;
@@ -15,7 +15,7 @@ interface ReportsViewProps {
 export const ReportsView: React.FC<ReportsViewProps> = props => {
   const { projectId, from, idToken } = props;
   const reportLinkClassName = "justify-start px-0 text-foreground hover:text-foreground/90";
-  const [downloadingAction, setDownloadingAction] = useState<DownloadingAction>(null);
+  const [downloadingAction, setDownloadingAction] = useState<DownloadingAction | null>(null);
   const [loadingDots, setLoadingDots] = useState(".");
   const isBusy = downloadingAction !== null;
 
@@ -49,8 +49,8 @@ export const ReportsView: React.FC<ReportsViewProps> = props => {
     window.open(url, '_blank');
   }
 
-  const runWithDownloadState = async (action: string, callback: () => Promise<void> | void) => {
-    setDownloadingAction(action as DownloadingAction);
+  const runWithDownloadState = async (action: DownloadingAction, callback: () => Promise<void> | void) => {
+    setDownloadingAction(action);
     try {
       await callback();
     } finally {
@@ -187,27 +187,12 @@ export const ReportsView: React.FC<ReportsViewProps> = props => {
             variant="link"
             className={reportLinkClassName}
             onClick={() => {
-              runWithDownloadState("monthly", () => {
-                openInNewTab(addressProvider().host + `/api/raporty/klienci/${projectId}/${fromYear}/${fromMonth}`);
-              });
+              runWithDownloadState("monthly", () =>
+                openReportLinkInNewTab(addressProvider().host + `/api/raporty/klienci-fun/${projectId}/${fromYear}/${fromMonth}`)
+              );
             }}
           >
             {renderDownloadButtonLabel("Raport miesięczny - załączniki do faktur", "monthly")}
-          </Button>
-
-          <Button
-            aria-busy={downloadingAction === "experimental"}
-            aria-live="polite"
-            disabled={fromYear == null || fromMonth == null || isBusy}
-            variant="link"
-            className={reportLinkClassName}
-            onClick={() => {
-              runWithDownloadState("experimental", async () => {
-                await openReportLinkInNewTab(addressProvider().host + `/api/raporty/klienci-fun/${projectId}/${fromYear}/${fromMonth}`);
-              });
-            }}
-          >
-            {renderDownloadButtonLabel("Raport miesięczny (eksperymentalne) - załączniki do faktur", "experimental")}
           </Button>
 
           <Button
