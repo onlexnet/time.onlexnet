@@ -4,9 +4,9 @@ Iterates over a collection of per-customer ReportRequest objects, generates
 one PDF per customer via pdf_generator.generate_pdf, and bundles them into
 an in-memory ZIP archive.
 
-Filename convention (mirrors Java Report1QueryPack.java):
+Filename convention:
     "{index:03d}-{customer_name}.pdf"
-where index is 1-based and any "/" in customer_name is replaced with "_".
+where index is 1-based and unsafe filename characters are replaced with "|".
 """
 
 from __future__ import annotations

@@ -7,12 +7,6 @@ package reports1;
 option java_multiple_files = true;
 option java_package = "sinnet.report1.grpc";
 
-   
-service Reports {
-    rpc Produce (ReportRequest) returns (reports.Response) { }
-    rpc ProducePack (ReportRequests) returns (reports.Response) { }
-}
-
 message ReportRequest {
     CustomerDetails customer = 1;
     repeated ActivityDetails details = 2;

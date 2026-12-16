@@ -18,7 +18,6 @@ import sinnet.app.ports.out.TimeentriesPortOut;
 import sinnet.app.ports.out.CustomersPortOut;
 import sinnet.app.ports.out.Report1FileNaming;
 import sinnet.app.ports.out.Report1FunctionOutPort;
-import sinnet.app.ports.out.Report1OutPort;
 import sinnet.app.ports.out.UsersServicePortOut;
 import sinnet.domain.models.Email;
 import sinnet.report1.grpc.ActivityDetails;
@@ -34,16 +33,8 @@ public class Report1Flow implements Report1PortIn {
 
   private final TimeentriesPortOut timeentries;
   private final CustomersPortOut customersClient;
-  private final Report1OutPort reportsClient;
   private final Report1FunctionOutPort report1FunctionClient;
   private final UsersServicePortOut usersService;
-
-  @Override
-  public byte[] downloadPdfFile(UUID projectId, int year, int month) {
-    var request = buildReportRequest(projectId, year, month);
-    var data = reportsClient.producePack(request);
-    return data.getData().toByteArray();
-  }
 
   @Override
   public Report1FunctionOutPort.ReportLink downloadPdfFileUsingFunction(UUID projectId, int year, int month) {

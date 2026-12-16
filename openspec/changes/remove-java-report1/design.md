@@ -18,12 +18,12 @@
 
 ## Risks / Trade-offs
 
-- **Cached UI or other legacy callers:** Check retained deployment versions and available REST/RPC telemetry after PR 1. If callership remains unresolved, defer PR 2 rollout; a clean source search does not establish that deployed callers are gone.
+- **Cached UI or other legacy callers:** Legacy-caller verification was explicitly waived after the PR 1 production UI smoke test. Remaining callers may break; seeing traffic to the Function-backed route does not establish that legacy callers are gone.
 - **Browser download failure:** Smoke-test the actual download from the deployed Reports page in a supported browser. A successful JSON response or a mocked `window.open` alone does not establish that the signed ZIP downloads.
 - **Shared report code:** Keep common PDF helpers and schema types still used by Reports 2 and 3. Remove Report1-only test helpers and artifacts only after checking references.
 
 ## Migration Plan
 
 1. Deploy PR 1 (UI only). Confirm the single standard action downloads an openable ZIP for a known project/month and spot-check the other reports. Roll back the frontend alone if needed; the old WebAPI route and generator still exist.
-2. Once legacy callers have migrated or been ruled out, deploy PR 2's WebAPI version before its TimeEntries version so older WebAPI instances do not lose their RPC target. Confirm the legacy route and RPC are gone and that the same UI still downloads the ZIP.
+2. Deploy PR 2's WebAPI version before its TimeEntries version so older WebAPI instances do not lose their RPC target. The two production workflows run independently on pushes to `main`; with those workflows, merge the WebAPI changes separately and verify the rollout before merging the TimeEntries and schema changes. Confirm the legacy route and RPC are gone and that the same UI still downloads the ZIP.
 3. If legacy compatibility must be restored after PR 2, restore the compatible TimeEntries version first, then WebAPI, before rolling back to a frontend that needs the legacy endpoint.

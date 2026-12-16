@@ -1,11 +1,9 @@
 package sinnet.features;
 
-import java.io.ByteArrayInputStream;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import java.util.zip.ZipInputStream;
 
 import org.assertj.core.api.Assertions;
 import org.testcontainers.shaded.com.google.common.base.Objects;
@@ -14,7 +12,6 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
 import sinnet.features.RpcApi.UseAlias;
 import sinnet.models.ValName;
 
@@ -50,22 +47,6 @@ public class TimeentriesStepDefinitions {
     var timeentryCtx = ctx.known().timeentries().get(latestTimeentryId);
     var items = testApi.listTimeentries(ctx, projectAlias, timeentryCtx.when());
     Assertions.assertThat(items).contains(latestTimeentryId);
-  }
-
-  @When("{operatorAlias} requests report1 pack for {projectAlias}")
-  @SneakyThrows
-  public void operator1_requests_report1_pack(ValName operatorAlias, ValName projectAlias) {
-
-    testApi.createEntry(ctx, UseAlias.of(operatorAlias), projectAlias);
-
-    var items = testApi.requestReport1Pack(ctx);
-    var input = new ByteArrayInputStream(items);
-    var asStream = new ZipInputStream(input);
-    var entry = asStream.getNextEntry();
-  }
-
-  @Then("report1 pack is returned")
-  public void report1_pack_is_returned() {
   }
 
   @When("create two secrets on the customer")
