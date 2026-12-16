@@ -1,7 +1,6 @@
 """PDF generation for the 'Raport miesięczny - załączniki do faktur' report.
 
-Produces a single-customer PDF that matches the layout of the Java reference
-implementation (ReportResults.java):
+Produces a single-customer PDF with the original invoice attachment layout:
 
   - Header:  CustomerName (bold) + ", " + City + " ul. " + Address (regular)
   - Table 1: timed activities (howLongInMins > 0) with column headers and a
@@ -10,7 +9,7 @@ implementation (ReportResults.java):
              by a bold "USŁUGI DODATKOWE" title row and a bold summary row
              (no border)
 
-Column widths are proportionally scaled from the Java reference (225 units
+Column widths are proportionally scaled from the original layout (225 units
 total) to fit a 450 pt content width on an A4 portrait page.
 """
 

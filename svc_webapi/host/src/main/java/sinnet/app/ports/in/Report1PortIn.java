@@ -10,16 +10,6 @@ import sinnet.app.ports.out.Report1FunctionOutPort.ReportLink;
 public interface Report1PortIn {
 
   /**
-   * Downloads a PDF file for the given project and month.
-   *
-   * @param projectId the project UUID
-   * @param year the year
-   * @param month the month
-   * @return the PDF bytes
-   */
-  byte[] downloadPdfFile(UUID projectId, int year, int month);
-
-  /**
    * Requests ZIP generation for the given project and month via the Azure Function proxy.
    *
    * @param projectId the project UUID

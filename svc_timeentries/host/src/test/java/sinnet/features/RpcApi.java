@@ -23,7 +23,6 @@ import sinnet.grpc.timeentries.TimeEntriesGrpc.TimeEntriesBlockingStub;
 import sinnet.grpc.users.UsersGrpc;
 import sinnet.grpc.users.UsersGrpc.UsersBlockingStub;
 import sinnet.models.ValName;
-import sinnet.report1.grpc.ReportsGrpc.ReportsBlockingStub;
 
 @Component
 @RequiredArgsConstructor
@@ -101,9 +100,6 @@ public class RpcApi implements ApplicationListener<ApplicationReadyEvent> {
   private ProjectsBlockingStub projects;
 
   @Getter
-  private ReportsBlockingStub reports1;
-
-  @Getter
   private AppCallbackBlockingStub apiCallback;
 
   @Value("${grpc.server-port}")
@@ -128,7 +124,6 @@ public class RpcApi implements ApplicationListener<ApplicationReadyEvent> {
     apiCallback = AppCallbackGrpc.newBlockingStub(channel);
     customers = CustomersGrpc.newBlockingStub(channel);
     projects = ProjectsGrpc.newBlockingStub(channel);
-    reports1 = sinnet.report1.grpc.ReportsGrpc.newBlockingStub(channel);
   }
 
 }

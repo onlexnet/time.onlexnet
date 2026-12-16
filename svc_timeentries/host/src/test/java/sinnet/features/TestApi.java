@@ -197,12 +197,6 @@ public class TestApi {
     return result.getActivitiesList().stream().map(it -> it.getEntityId()).toList();
   }
 
-  byte[] requestReport1Pack(ClientContext ctx) {
-    var request = sinnet.report1.grpc.ReportRequests.newBuilder().build();
-    var result = rpcApi.getReports1().producePack(request);
-    return result.getData().toByteArray();
-  }
-
   public void customerExists(ClientContext ctx, ValName operatorAlias, String customerName) {
     var customerCtx = ctx.known().customers().entrySet().stream()
         .filter(it -> it.getValue()._2.getValue().getCustomerName().equals(customerName))

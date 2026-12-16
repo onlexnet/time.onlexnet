@@ -7,7 +7,7 @@ The Reports page offers two ways to download monthly invoice attachments even th
 ## What Changes
 
 - **PR 1:** Remove the legacy monthly report action and display the Python-backed action as `Raport miesięczny - załączniki do faktur`. Keep both backend routes available during the UI cutover. Leave the other reports unchanged.
-- **PR 2:** After the UI rollout is verified and legacy callers have been ruled out or migrated, remove the Java Report1 generator and its legacy REST and gRPC paths. **BREAKING** for callers of those retired endpoints.
+- **PR 2:** After the UI rollout is verified, remove the Java Report1 generator and its legacy REST and gRPC paths. **BREAKING** for callers of those retired endpoints. Legacy-caller verification was explicitly waived; remaining callers have not been ruled out.
 - Keep the WebAPI route that assembles report data and calls `fun_report1`, along with its signed ZIP download response. Do not change report authentication, the Function's API, or report contents as part of this change.
 
 ## Capabilities
